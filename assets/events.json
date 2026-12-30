@@ -1,0 +1,239 @@
+{
+  "events": [
+    {
+      "id": "rookie_tryout",
+      "title": "Rookie Tryout",
+      "description": "The coach watches closely as you attempt a difficult shot. This could set the tone for your entire career.",
+      "backgroundTriggers": ["all"],
+      "weekRange": [1, 3],
+      "choices": [
+        {
+          "text": "Go for the flashy three-pointer",
+          "statCheck": "Shooting",
+          "successThreshold": 12,
+          "successText": "SWISH! The shot goes in clean. The coach nods approvingly and the team starts to believe.",
+          "failText": "The ball bounces off the rim. Coach shakes his head. 'Save the showboating for when you can actually make shots.'",
+          "statEffects": {"Charisma": 1, "Shooting": 1},
+          "failEffects": {"Discipline": -1}
+        },
+        {
+          "text": "Play it safe with a simple layup",
+          "statCheck": "Discipline",
+          "successThreshold": 8,
+          "successText": "Textbook layup. 'That's what I like to see - fundamentals first,' says the coach.",
+          "failText": "You overthink the easy shot and miss. Coach sighs. 'If you can't make a layup, what can you make?'",
+          "statEffects": {"Discipline": 1, "Inside Scoring": 1},
+          "failEffects": {"Charisma": -1}
+        },
+        {
+          "text": "Pass to your best teammate",
+          "statCheck": "Game Sense",
+          "successThreshold": 10,
+          "successText": "Perfect pass leads to an easy score. Your teammate gives you a nod of respect.",
+          "failText": "The pass is intercepted. Your teammate looks frustrated. 'Just shoot the ball next time.'",
+          "statEffects": {"Game Sense": 1},
+          "relationshipEffects": {"teammate_1": 1},
+          "failEffects": {"teamLoyalty": -1}
+        }
+      ]
+    },
+    {
+      "id": "locker_room_conflict",
+      "title": "Locker Room Drama",
+      "description": "Two teammates are arguing loudly after a tough loss. Everyone's looking at you to see what you'll do.",
+      "backgroundTriggers": ["all"],
+      "weekRange": [4, 8],
+      "requiresLastResult": "loss",
+      "choices": [
+        {
+          "text": "Break up the fight diplomatically",
+          "statCheck": "Charisma",
+          "successThreshold": 14,
+          "successText": "Your words calm everyone down. 'Thanks for being the voice of reason,' one teammate says.",
+          "failText": "Your attempt to mediate backfires. 'Mind your own business, rookie!'",
+          "statEffects": {"Charisma": 2},
+          "relationshipEffects": {"team": 1},
+          "failEffects": {"teamLoyalty": -2}
+        },
+        {
+          "text": "Stay out of it and focus on your own game",
+          "statCheck": "Discipline",
+          "successThreshold": 10,
+          "successText": "You quietly pack your gear. Later, a veteran player approaches: 'Smart move staying out of that mess.'",
+          "failText": "Your silence is noticed. 'Great, another player who doesn't care about the team.'",
+          "statEffects": {"Discipline": 1},
+          "failEffects": {"teamLoyalty": -1}
+        },
+        {
+          "text": "Pick a side and defend them",
+          "statCheck": "Defense",
+          "successThreshold": 12,
+          "successText": "You stand up for what's right. The team respects your backbone.",
+          "failText": "You chose wrong and made an enemy. The locker room gets even more divided.",
+          "statEffects": {"Defense": 1},
+          "relationshipEffects": {"teammate_2": 2, "teammate_3": -1},
+          "failEffects": {"teamLoyalty": -2}
+        }
+      ]
+    },
+    {
+      "id": "street_rat_special",
+      "title": "Old Neighborhood Challenge",
+      "description": "Some kids from your old neighborhood challenge you to streetball. Word gets around that you're 'going soft' in organized ball.",
+      "backgroundTriggers": ["The Street Rat"],
+      "weekRange": [3, 6],
+      "choices": [
+        {
+          "text": "Accept the challenge and dominate",
+          "statCheck": "Stealing",
+          "successThreshold": 15,
+          "successText": "You school them with your street moves. Word spreads that you haven't lost your edge.",
+          "failText": "They embarrass you in front of everyone. 'Guess organized ball made you soft after all.'",
+          "statEffects": {"Stealing": 2, "Charisma": 1},
+          "failEffects": {"Charisma": -2, "popularity": -1}
+        },
+        {
+          "text": "Decline respectfully",
+          "statCheck": "Discipline",
+          "successThreshold": 12,
+          "successText": "You explain you're focused on your team now. They respect the dedication.",
+          "failText": "They see it as weakness. Your street cred takes a hit.",
+          "statEffects": {"Discipline": 2},
+          "failEffects": {"popularity": -1}
+        }
+      ]
+    },
+    {
+      "id": "coachs_kid_pressure",
+      "title": "Living Up to Legacy",
+      "description": "Everyone expects you to be a basketball genius because of your background. During practice, all eyes are on you to make the smart play.",
+      "backgroundTriggers": ["Coach's Kid"],
+      "weekRange": [2, 5],
+      "choices": [
+        {
+          "text": "Show off your basketball IQ",
+          "statCheck": "Game Sense",
+          "successThreshold": 16,
+          "successText": "You call out the perfect play and execute it flawlessly. 'Just like your old man,' someone says.",
+          "failText": "You overthink it and make a terrible call. 'Guess basketball IQ isn't genetic after all.'",
+          "statEffects": {"Game Sense": 2, "Charisma": 1},
+          "failEffects": {"Charisma": -2, "teamLoyalty": -1}
+        },
+        {
+          "text": "Play humble and learn from others",
+          "statCheck": "Discipline",
+          "successThreshold": 10,
+          "successText": "Your humility wins respect. Teammates start offering you genuine advice.",
+          "failText": "Some see it as false modesty. 'Stop pretending you don't know what you're doing.'",
+          "statEffects": {"Discipline": 1},
+          "relationshipEffects": {"team": 1},
+          "failEffects": {"Charisma": -1}
+        }
+      ]
+    },
+    {
+      "id": "mysterious_scout",
+      "title": "The Scout",
+      "description": "A man in a suit has been watching your games. After practice, he approaches with an offer that seems too good to be true.",
+      "backgroundTriggers": ["all"],
+      "weekRange": [6, 10],
+      "choices": [
+        {
+          "text": "Listen to his offer",
+          "statCheck": "Game Sense",
+          "successThreshold": 14,
+          "successText": "You ask smart questions and realize it's legitimate. He gives you his card: 'Call me when you're ready for the next level.'",
+          "failText": "You get swept up in his promises. Later you find out he's a scam artist who preys on desperate players.",
+          "statEffects": {"Game Sense": 1},
+          "unlockStoryline": "scout_path",
+          "failEffects": {"popularity": -1, "teamLoyalty": -1}
+        },
+        {
+          "text": "Politely decline and focus on your team",
+          "statCheck": "Discipline",
+          "successThreshold": 12,
+          "successText": "Your loyalty impresses your teammates. 'That's what I'm talking about - team first!'",
+          "failText": "You wonder if you just passed up the opportunity of a lifetime.",
+          "statEffects": {"Discipline": 1, "teamLoyalty": 1},
+          "relationshipEffects": {"team": 2}
+        },
+        {
+          "text": "Ask your teammates for advice",
+          "statCheck": "Charisma",
+          "successThreshold": 13,
+          "successText": "The team helps you think it through. Whatever you decide, you know they have your back.",
+          "failText": "They're split and it creates drama. 'Why are you bringing us into this?'",
+          "statEffects": {"Charisma": 1},
+          "relationshipEffects": {"team": 1},
+          "failEffects": {"teamLoyalty": -1}
+        }
+      ]
+    },
+    {
+      "id": "injury_scare",
+      "title": "Injury Scare",
+      "description": "During a practice scrimmage, you land awkwardly and feel a sharp pain in your ankle. The coach is calling for a substitution.",
+      "backgroundTriggers": ["all"],
+      "weekRange": [5, 12],
+      "choices": [
+        {
+          "text": "Push through the pain",
+          "statCheck": "Discipline",
+          "successThreshold": 15,
+          "successText": "You grit your teeth and play through it. Your teammates are inspired by your toughness.",
+          "failText": "You make the injury worse by trying to play through it. The trainer shakes his head.",
+          "statEffects": {"Discipline": 2},
+          "relationshipEffects": {"team": 1},
+          "failEffects": {"injury": 3}
+        },
+        {
+          "text": "Stop and get checked",
+          "statCheck": "Game Sense",
+          "successThreshold": 10,
+          "successText": "Smart move. The trainer says it's just a minor sprain. 'Good thing you didn't try to be a hero.'",
+          "failText": "It turns out to be nothing serious, but some teammates question your heart.",
+          "statEffects": {"Game Sense": 1},
+          "failEffects": {"teamLoyalty": -1}
+        }
+      ]
+    },
+    {
+      "id": "rival_team_trash_talk",
+      "title": "Rival's Trash Talk",
+      "description": "Your biggest rival from another team is talking trash before the big game. He's getting under everyone's skin.",
+      "backgroundTriggers": ["all"],
+      "weekRange": [7, 15],
+      "choices": [
+        {
+          "text": "Fire back with your own trash talk",
+          "statCheck": "Charisma",
+          "successThreshold": 14,
+          "successText": "You shut him down with a perfect comeback. Your team is pumped up and ready to play.",
+          "failText": "Your comeback falls flat and he laughs. 'Is that the best you got?'",
+          "statEffects": {"Charisma": 2},
+          "relationshipEffects": {"team": 1},
+          "failEffects": {"Charisma": -1, "teamLoyalty": -1}
+        },
+        {
+          "text": "Stay focused and let your game talk",
+          "statCheck": "Discipline",
+          "successThreshold": 12,
+          "successText": "Your calm confidence rattles him. During the game, you back up your silence with performance.",
+          "failText": "Your silence is mistaken for weakness. The rival gets in your head.",
+          "statEffects": {"Discipline": 2, "Game Sense": 1},
+          "failEffects": {"Charisma": -1}
+        },
+        {
+          "text": "Rally your teammates instead",
+          "statCheck": "Game Sense",
+          "successThreshold": 13,
+          "successText": "You turn the focus to your team. 'Let's show them how we play ball.' Everyone gets locked in.",
+          "failText": "Your attempt to rally the team doesn't quite work. Everyone's still thinking about the trash talk.",
+          "statEffects": {"Game Sense": 1},
+          "relationshipEffects": {"team": 2},
+          "failEffects": {"teamLoyalty": -1}
+        }
+      ]
+    }
+  ]
+}

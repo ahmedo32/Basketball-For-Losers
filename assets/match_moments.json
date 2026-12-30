@@ -1,0 +1,158 @@
+{
+  "moments": [
+    {
+      "id": "final_down",
+      "quarters": [4],
+      "minDiff": -3,
+      "maxDiff": -1,
+      "prompt": "Final possession. You're down {margin}. Coach looks at you.",
+      "choices": [
+        {
+          "text": "Shoot the three yourself",
+          "successChance": 0.35,
+          "success": {"text": "Bang! It's good.", "points": 3},
+          "fail": {"text": "Off the rim.", "loyalty": -1}
+        },
+        {
+          "text": "Kick it to your open shooter",
+          "successChance": 0.35,
+          "success": {"text": "He drills it!", "points": 3, "loyalty": 1},
+          "fail": {"text": "He misses."}
+        }
+      ]
+    },
+    {
+      "id": "final_tied",
+      "quarters": [4],
+      "minDiff": 0,
+      "maxDiff": 0,
+      "prompt": "Tie game, final possession.",
+      "choices": [
+        {
+          "text": "Take the last shot",
+          "successChance": 0.45,
+          "success": {"text": "Game winner!", "points": 2},
+          "fail": {"text": "No good."}
+        },
+        {
+          "text": "Find the open teammate",
+          "successChance": 0.45,
+          "success": {"text": "He scores!", "points": 2, "loyalty": 1},
+          "fail": {"text": "It rims out."}
+        }
+      ]
+    },
+    {
+      "id": "final_up",
+      "quarters": [4],
+      "minDiff": 1,
+      "maxDiff": 5,
+      "prompt": "You're up {margin} and they're pressing you in the final seconds.",
+      "choices": [
+        {
+          "text": "Run out the clock",
+          "successChance": 0.8,
+          "success": {"text": "The buzzer sounds."},
+          "fail": {"text": "They strip you and score.", "opponentPoints": 2}
+        },
+        {
+          "text": "Attack the basket",
+          "successChance": 0.5,
+          "success": {"text": "That seals it!", "points": 2},
+          "fail": {"text": "Blocked, and they hit a three.", "opponentPoints": 3}
+        }
+      ]
+    },
+    {
+      "id": "half_down",
+      "quarters": [2],
+      "maxDiff": -6,
+      "prompt": "Halftime. You're down {margin} and heads are dropping.",
+      "choices": [
+        {
+          "text": "Fire up the team",
+          "successChance": 0.5,
+          "success": {"text": "They respond.", "loyalty": 1},
+          "fail": {"text": "Eyes roll.", "loyalty": -1}
+        },
+        {
+          "text": "Stay quiet and refocus",
+          "success": {"text": "You lock in."}
+        }
+      ]
+    },
+    {
+      "id": "half_close",
+      "quarters": [2],
+      "minDiff": -5,
+      "maxDiff": 5,
+      "prompt": "Halftime. It's anyone's game. What's your message in the huddle?",
+      "choices": [
+        {
+          "text": "Demand more on defense",
+          "successChance": 0.6,
+          "success": {"text": "The team buys in.", "loyalty": 1},
+          "fail": {"text": "Nobody wants to hear it.", "loyalty": -1}
+        },
+        {
+          "text": "Keep it calm and simple",
+          "success": {"text": "Everyone takes a breath."}
+        }
+      ]
+    },
+    {
+      "id": "half_up",
+      "quarters": [2],
+      "minDiff": 6,
+      "prompt": "Halftime. You're up {margin} and some teammates are already celebrating.",
+      "choices": [
+        {
+          "text": "Tell them to stay sharp",
+          "successChance": 0.7,
+          "success": {"text": "They listen.", "loyalty": 1},
+          "fail": {"text": "They brush you off.", "loyalty": -1}
+        },
+        {
+          "text": "Celebrate with them",
+          "successChance": 0.5,
+          "success": {"text": "Spirits are high.", "loyalty": 1},
+          "fail": {"text": "You get caught sleeping.", "opponentPoints": 3}
+        }
+      ]
+    },
+    {
+      "id": "trash_talk",
+      "quarters": [1, 3],
+      "chance": 0.35,
+      "prompt": "Your opponent is trash-talking you. What's your response?",
+      "choices": [
+        {
+          "text": "Trash-talk back",
+          "successChance": 0.5,
+          "success": {"text": "You rattle him and score.", "points": 2},
+          "fail": {"text": "It backfired...", "loyalty": -1}
+        },
+        {
+          "text": "Let your game do the talking",
+          "success": {"text": "You stay locked in."}
+        }
+      ]
+    },
+    {
+      "id": "bad_call",
+      "quarters": [1, 3],
+      "chance": 0.35,
+      "prompt": "The referee makes a bad call against you.",
+      "choices": [
+        {
+          "text": "Argue with the ref",
+          "success": {"text": "Technical foul.", "opponentPoints": 1}
+        },
+        {
+          "text": "Stay calm",
+          "success": {"text": "Your team appreciates it.", "loyalty": 1}
+        }
+      ]
+    }
+  ]
+}
